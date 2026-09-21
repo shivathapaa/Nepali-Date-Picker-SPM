@@ -6,32 +6,42 @@
 
 The Swift Package Manager distribution of the
 [Nepali Date Picker](https://github.com/shivathapaa/Nepali-Date-Picker): a **Bikram Sambat (Nepali)
-date picker** for iOS, plus a headless **BS ↔ AD conversion, comparison and formatting engine** for
-iOS and macOS.
+date picker and month calendar** for iOS, plus a headless **BS to AD conversion, comparison and
+formatting engine** for iOS and macOS.
 
 <p align="center">
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases">
     <img alt="version" src="https://img.shields.io/github/v/release/shivathapaa/Nepali-Date-Picker-SPM?label=spm%20release" /></a>&nbsp;
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/LICENSE">
-    <img alt="license" src="https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg"/></a>
+    <img alt="license" src="https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg"/></a>&nbsp;
+  <a href="https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.3.0">
+    <img alt="source" src="https://img.shields.io/badge/built%20from-3.3.0-blue" /></a>
 </p>
 
 > ## 📖 [Full documentation →](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md)
 >
-> Installation, the required Xcode settings, every picker and the complete engine API live in the
-> main repository, so there is a single source of truth. This page covers only what you need to add
-> the package.
+> Installation, the required Xcode settings, every picker, the month calendar and the complete engine
+> API live in the main repository. This page covers what you need to add the package and what this
+> release contains.
 
-> **This repository is generated.** It carries only `Package.swift` and the XCFramework release
-> assets, both rewritten automatically on every release of the library. Do not edit `Package.swift`
-> by hand. Open issues and pull requests against the
-> [main repository](https://github.com/shivathapaa/Nepali-Date-Picker/issues).
+> **This repository is generated.** It carries no source of its own: `Package.swift`, this page and
+> the release assets are all written by the
+> [main repository](https://github.com/shivathapaa/Nepali-Date-Picker) on every release. Issues and
+> pull requests belong [there](https://github.com/shivathapaa/Nepali-Date-Picker/issues).
 
-## Requirements
+## This release
 
-iOS 14+, Swift tools 5.5+, **arm64 only** (device and Apple silicon simulator; there is no `x86_64`
-slice). The engine product also runs on **macOS 12+** (Apple silicon). Supported range: BS
-**1970–2100**, AD **1913–2043**.
+| | |
+| --- | --- |
+| Version | **3.3.0** |
+| Published | 21 September 2026 |
+| Built from | [`3.3.0`](https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.3.0) in the main repository |
+| Swift tools | 5.5+ |
+| Platforms | iOS 14+, macOS 12+ (engine only), arm64 only |
+| Calendar range | BS 1970-2100, AD 1913-2043 |
+
+Both products are prebuilt XCFrameworks attached to
+[this release](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/tag/3.3.0). Nothing is compiled on your machine.
 
 ## Which product to pick
 
@@ -39,16 +49,15 @@ slice). The engine product also runs on **macOS 12+** (Apple silicon). Supported
 
 | Product | Contains | Platforms | Swift import | Download |
 | --- | --- | --- | --- | --- |
-| `nepali-date-picker` | The Compose pickers **plus** the full conversion engine | iOS 14+ | `nepali_date_picker` | ~60 MB |
-| `nepali-date-picker-core` | The conversion engine only, no UI | iOS 14+, macOS 12+ | `nepali_date_picker_core` | ~4 MB |
+| `nepali-date-picker` | The pickers and the month calendar, **plus** the full conversion engine | iOS 14+ | `nepali_date_picker` | ~84 MB |
+| `nepali-date-picker-core` | The conversion engine only, no UI | iOS 14+, macOS 12+ | `nepali_date_picker_core` | ~6 MB |
 
 > **Never add both.** Each XCFramework is a self-contained static binary and the UI framework already
 > embeds the core module, so linking both duplicates the Kotlin runtime and every core symbol.
 
-> **macOS gets the engine, not the pickers.** `nepali-date-picker-core` carries a `macos-arm64`
-> slice, so a Mac app has the full conversion, comparison and formatting API. The pickers stay
-> iOS-only: they are hosted in a `UIViewController`, and Compose Multiplatform publishes no
-> embeddable AppKit host. A macOS target that links `nepali-date-picker` fails to build with
+> **macOS gets the engine, not the UI.** `nepali-date-picker-core` carries a `macos-arm64` slice, so
+> a Mac app has the full conversion, comparison and formatting API. The pickers and the calendar are
+> iOS-only, so a macOS target that links `nepali-date-picker` fails to build with
 > `no library for this platform was found`; depend on `nepali-date-picker-core` there instead.
 
 ## Installation
@@ -64,7 +73,7 @@ Or in your own `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", from: "3.2.0")
+    .package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", from: "3.3.0")
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -75,8 +84,14 @@ targets: [
 ]
 ```
 
+Pin the exact release instead when you want no surprises at all:
+
 ```swift
-import nepali_date_picker      // pickers + engine
+.package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", exact: "3.3.0")
+```
+
+```swift
+import nepali_date_picker      // pickers, calendar and engine
 // or
 import nepali_date_picker_core // engine only
 ```
@@ -94,38 +109,93 @@ explains each one and how to supply the plist key.
 | `PRODUCT_MODULE_NAME` | anything not equal to `nepali_date_picker` ignoring case |
 | `CADisableMinimumFrameDurationOnPhone` in `Info.plist` | `YES` (UI product only) |
 
-## A taste
+## Verifying what you link
+
+SwiftPM checks these checksums on resolve and refuses a mismatch, so reach for this table only for
+an audit or a mirror.
+
+| Asset | SHA256 |
+| --- | --- |
+| [`nepali_date_picker.xcframework.zip`](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.3.0/nepali_date_picker.xcframework.zip) | `95a259722e87ce4d2eb233b9360c3b1a8a25667b90b78ce61a6b33eca5c31d21` |
+| [`nepali_date_picker_core.xcframework.zip`](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.3.0/nepali_date_picker_core.xcframework.zip) | `57f64dac9083490e4aabf65b768b919429ffe7fb89f025a5027311bed2011ae4` |
+
+```bash
+curl -LO https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.3.0/nepali_date_picker_core.xcframework.zip
+swift package compute-checksum nepali_date_picker_core.xcframework.zip
+```
+
+## What you get
+
+- **Pickers.** The Material3 calendar picker, a docked field, a wheel, range pickers, typed text
+  fields, and modal or full-screen dialogs. Each one is a `UIViewController` factory, so SwiftUI
+  embeds it through a `UIViewControllerRepresentable`.
+- **A month calendar.** `NepaliCalendarViewController` is the browsable patro rather than a date
+  prompt: both calendars' numbers in every cell, the days an institution is closed for marked from
+  your own event list, and optional blocks writing the picked day and the month's events out
+  underneath.
+- **The engine.** Conversion both ways, month grids, arithmetic, comparison, ISO 8601, locale and
+  Unicode-pattern formatting, Devanagari digits, events, calendar policies and working-day maths.
+  No UI, no Compose, usable from a Mac app or a command line tool.
 
 ```swift
 import nepali_date_picker
 
 let converter = NepaliDateConverter.shared
+let locale = NepaliDateLocale(
+    language: .english, dateFormat: .long_,
+    weekDayName: .short_, monthName: .full, digitScript: nil
+)
 
 converter.todayNepaliCalendar                                             // today in Bikram Sambat
 converter.convertEnglishToNepali(englishYYYY: 2024, englishMM: 3, englishDD: 21)
 converter.formatNepaliDate(customCalendar: converter.todayNepaliCalendar, locale: locale)
 ```
 
-The pickers are Compose Multiplatform hosted in a `UIViewController`, so SwiftUI embeds them through
-a `UIViewControllerRepresentable`. A complete SwiftUI sample lives at
-[`sample/iosSwiftApp`](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/iosSwiftApp).
+A complete SwiftUI sample, every picker and the calendar included, lives at
+[`sample/iosSwiftApp`](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/iosSwiftApp),
+and a Flutter app reaches this same package through the
+[`nepali_date_picker_kmp`](https://pub.dev/packages/nepali_date_picker_kmp) plugin, demonstrated in
+[`sample/flutterApp`](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/flutterApp).
 See
 [The pickers](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#part-1---the-pickers)
-for the wrapper, the sizing rules and every variant.
+for the wrapper, the sizing rules and every variant, and
+[The browsable calendar](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#the-browsable-calendar)
+for the calendar factories.
 
-Every calendar picker can display the Gregorian calendar instead, with a `B.S.` / `A.D.` switch the
-user can flip, and can fill the grid's empty cells with the neighbouring months' days. The date handed
-back to Swift is always Bikram Sambat, so switching keeps the same day selected.
+**Either calendar.** Every calendar surface can display the Gregorian calendar instead, with a
+`B.S.` / `A.D.` switch the user can flip, and can fill the grid's empty cells with the neighbouring
+months' days. The date handed back to Swift is always Bikram Sambat, so switching keeps the same day
+selected.
+
+**Events and holidays.** Every surface that draws a month grid takes a `NepaliEventOptions`: the
+weekdays an institution never opens plus the days to mark, coloured by kind or by your own
+`0xAARRGGBB` value. `NepaliCalendarPolicy` answers the queries behind it, `statusOf(date:)`,
+`monthStatus(year:month:)` and `eventsIn(year:month:)`, and the converter's
+`workingDaysBetween(start:end:policy:)`, `nextWorkingDay(from:policy:)` and
+`addWorkingDays(from:days:policy:)` count by that same policy, with Excel `WORKDAY` semantics.
+**No event data ships with the library**, so you supply a `NepaliEventProvider`. See
+[Events, holidays and working days](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#events-holidays-and-working-days).
+
+**Theming.** `NepaliPickerAppearance` is a shared appearance proxy in the UIKit sense: set a colour
+role or the light/dark choice once and every picker, field and dialog repaints, including the ones
+already on screen. See
+[Colours and dark mode](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md#colours-and-dark-mode).
 
 ## Links
 
 - **[Full documentation](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md)**
 - [Main repository](https://github.com/shivathapaa/Nepali-Date-Picker)
+- [Release notes for 3.3.0](https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.3.0)
 - [API reference](https://shivathapaa.github.io/Nepali-Date-Picker/api/)
-- [Sample Swift iOS Project](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/iosSwiftApp)
+- [Sample Swift iOS project](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/iosSwiftApp)
+- [Sample Flutter app](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/flutterApp),
+  which links this package on iOS through the plugin
 - Other platforms, all sharing the same calendar tables, so results match:
     - **Kotlin / Android / KMP** - [main README](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README.md),
       on [Maven Central](https://central.sonatype.com/namespace/io.github.shivathapaa)
+    - **Flutter** - [README-flutter.md](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-flutter.md),
+      [`nepali_date_picker_kmp`](https://pub.dev/packages/nepali_date_picker_kmp) on pub.dev, which
+      ships this same XCFramework on iOS
     - **JavaScript / web** - [README-js.md](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-js.md),
       [`@nepali-date-picker/web-component`](https://www.npmjs.com/package/@nepali-date-picker/web-component)
       and [`@nepali-date-picker/core`](https://www.npmjs.com/package/@nepali-date-picker/core) on npm
