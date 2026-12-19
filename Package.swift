@@ -12,7 +12,7 @@ import PackageDescription
 let package = Package(
     name: "nepali-date-picker",
     platforms: [
-        .iOS(.v14),
+        .iOS(.v15),
         .macOS(.v12),
     ],
     products: [
@@ -22,13 +22,13 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "nepali-date-picker",
-            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.3.0/nepali_date_picker.xcframework.zip",
-            checksum: "95a259722e87ce4d2eb233b9360c3b1a8a25667b90b78ce61a6b33eca5c31d21"
+            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.4.0/nepali_date_picker.xcframework.zip",
+            checksum: "6fe21a3cd3677dbc9658cc08f0141a0df61c85c04420d2258bdd1990d7892535"
         ),
         .binaryTarget(
             name: "nepali-date-picker-core",
-            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.3.0/nepali_date_picker_core.xcframework.zip",
-            checksum: "57f64dac9083490e4aabf65b768b919429ffe7fb89f025a5027311bed2011ae4"
+            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.4.0/nepali_date_picker_core.xcframework.zip",
+            checksum: "09ab1c0275ffbe82ee0b15c527e606b1091c6f5a3f30c163ada95658f7c66604"
         )
     ]
 )
