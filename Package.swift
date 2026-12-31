@@ -22,13 +22,13 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "nepali-date-picker",
-            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.0/nepali_date_picker.xcframework.zip",
-            checksum: "e7a07ef25b82cf979313a062c5ec02c3de9df21219e7cd2f3fb8018d6ed2fa72"
+            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.1/nepali_date_picker.xcframework.zip",
+            checksum: "fe8b351024060adae113c00c1d5a526e601fc7aa48eab4b4a4e053987601947e"
         ),
         .binaryTarget(
             name: "nepali-date-picker-core",
-            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.0/nepali_date_picker_core.xcframework.zip",
-            checksum: "25e2dbc002be7147e025b276e1b321ea99d42d3d3c632dbadd2bdb53d2f70e2c"
+            url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.1/nepali_date_picker_core.xcframework.zip",
+            checksum: "3327f586ef11362ba30407a9aeed12a474a921073f0f42c4f7f9672442e89eea"
         )
     ]
 )
