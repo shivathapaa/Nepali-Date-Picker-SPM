@@ -14,8 +14,8 @@ formatting engine** for iOS and macOS.
     <img alt="version" src="https://img.shields.io/github/v/release/shivathapaa/Nepali-Date-Picker-SPM?label=spm%20release" /></a>&nbsp;
   <a href="https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/LICENSE">
     <img alt="license" src="https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg"/></a>&nbsp;
-  <a href="https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.4.0">
-    <img alt="source" src="https://img.shields.io/badge/built%20from-3.4.0-blue" /></a>
+  <a href="https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.5.0">
+    <img alt="source" src="https://img.shields.io/badge/built%20from-3.5.0-blue" /></a>
 </p>
 
 > ## 📖 [Full documentation →](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md)
@@ -33,15 +33,15 @@ formatting engine** for iOS and macOS.
 
 | | |
 | --- | --- |
-| Version | **3.4.0** |
-| Published | 19 December 2026 |
-| Built from | [`3.4.0`](https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.4.0) in the main repository |
+| Version | **3.5.0** |
+| Published | 31 December 2026 |
+| Built from | [`3.5.0`](https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.5.0) in the main repository |
 | Swift tools | 5.5+ |
 | Platforms | iOS 15+, macOS 12+ (engine only), arm64 only |
 | Calendar range | BS 1970-2100, AD 1913-2043 |
 
 Both products are prebuilt XCFrameworks attached to
-[this release](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/tag/3.4.0). Nothing is compiled on your machine.
+[this release](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/tag/3.5.0). Nothing is compiled on your machine.
 
 ## Which product to pick
 
@@ -73,7 +73,7 @@ Or in your own `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", from: "3.4.0")
+    .package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", from: "3.5.0")
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -87,7 +87,7 @@ targets: [
 Pin the exact release instead when you want no surprises at all:
 
 ```swift
-.package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", exact: "3.4.0")
+.package(url: "https://github.com/shivathapaa/Nepali-Date-Picker-SPM.git", exact: "3.5.0")
 ```
 
 ```swift
@@ -116,11 +116,11 @@ an audit or a mirror.
 
 | Asset | SHA256 |
 | --- | --- |
-| [`nepali_date_picker.xcframework.zip`](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.4.0/nepali_date_picker.xcframework.zip) | `6fe21a3cd3677dbc9658cc08f0141a0df61c85c04420d2258bdd1990d7892535` |
-| [`nepali_date_picker_core.xcframework.zip`](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.4.0/nepali_date_picker_core.xcframework.zip) | `09ab1c0275ffbe82ee0b15c527e606b1091c6f5a3f30c163ada95658f7c66604` |
+| [`nepali_date_picker.xcframework.zip`](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.0/nepali_date_picker.xcframework.zip) | `e7a07ef25b82cf979313a062c5ec02c3de9df21219e7cd2f3fb8018d6ed2fa72` |
+| [`nepali_date_picker_core.xcframework.zip`](https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.0/nepali_date_picker_core.xcframework.zip) | `25e2dbc002be7147e025b276e1b321ea99d42d3d3c632dbadd2bdb53d2f70e2c` |
 
 ```bash
-curl -LO https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.4.0/nepali_date_picker_core.xcframework.zip
+curl -LO https://github.com/shivathapaa/Nepali-Date-Picker-SPM/releases/download/3.5.0/nepali_date_picker_core.xcframework.zip
 swift package compute-checksum nepali_date_picker_core.xcframework.zip
 ```
 
@@ -185,7 +185,7 @@ already on screen. See
 
 - **[Full documentation](https://github.com/shivathapaa/Nepali-Date-Picker/blob/main/README-spm.md)**
 - [Main repository](https://github.com/shivathapaa/Nepali-Date-Picker)
-- [Release notes for 3.4.0](https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.4.0)
+- [Release notes for 3.5.0](https://github.com/shivathapaa/Nepali-Date-Picker/releases/tag/3.5.0)
 - [API reference](https://shivathapaa.github.io/Nepali-Date-Picker/api/)
 - [Sample Swift iOS project](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/iosSwiftApp)
 - [Sample Flutter app](https://github.com/shivathapaa/Nepali-Date-Picker/tree/main/sample/flutterApp),
